@@ -41,6 +41,7 @@ Mọi giá trị nằm trong `:root` ở [style.css](style.css). Không viết m
 | `details.done` | mục "Đã hoàn thành" gập được ở trang Hoạt động của BCH, chứa hoạt động đã qua ngày (mới nhất ở trên); ô ngày đổi sang nền `--muted` | gập / mở (nhớ trạng thái khi quay lại), hover viền |
 | `.shifts` | form chọn ca trực của chiến sĩ: mỗi ngày một `fieldset.pick` 4 ca (kèm số người/chỉ tiêu), tag trạng thái giờ chọn ca | mở (20:00 hôm trước – 12:00 hôm đó), khoá (`fieldset:disabled`), ca đủ người (checkbox disabled) |
 | `table.shift-att` | bảng điểm danh theo ca cho trực quyên góp: select gọn cao 32px, cột cuối là số ca có mặt / tổng ca và tag Đạt / Chưa đạt | |
+| `.countdown` + `.clock` | đồng hồ lật đếm ngược Tết (ngày : giờ : phút : giây), ô hai nửa `--red-700` / `--red-900`, số `--gold-200`; dùng ở trang đăng nhập và dải chào | chạy từng giây; qua giao thừa đổi thành lời chúc |
 | `.day-pick` | hàng nút chọn ngày điểm danh của hoạt động nhiều ngày; ngày đang chọn là nút đặc, còn lại `.ghost` | `aria-pressed` |
 
 ## File Excel

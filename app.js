@@ -117,11 +117,11 @@ const LANTERN = (cls, kind = 'round') => `<img class="lantern ${cls}" src="asset
 function countdown() {
   const ms = TET - Date.now();
   if (ms <= 0) return 'Chúc Mừng Năm Mới Đinh Mùi!';
-  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-  return `<b>${d}</b> ngày <b>${h}</b> giờ <b>${m}</b> phút nữa là Tết Đinh Mùi`;
+  const cells = [[ms / 864e5, 'ngày'], [ms / 36e5 % 24, 'giờ'], [ms / 6e4 % 60, 'phút'], [ms / 1e3 % 60, 'giây']];
+  return `<span class="clock">${cells.map(([n, label]) => `<span><b>${String(Math.floor(n)).padStart(2, '0')}</b> <small>${label}</small></span>`).join('<i aria-hidden="true">:</i>')}</span> <span>nữa là Tết Đinh Mùi</span>`;
 }
+setInterval(() => document.querySelectorAll('.countdown').forEach(e => e.innerHTML = countdown()), 1000);
 setInterval(() => {
-  document.querySelectorAll('.countdown').forEach(e => e.innerHTML = countdown());
   if (me && autoRemind() && !document.activeElement?.form) render();
 }, 30000);
 
